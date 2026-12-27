@@ -21,7 +21,7 @@ def main():
         source=skill.get("source")
         assert source, f"Missing canonical source: {skill['id']}"
         assert (root/source).is_file()
-    for target in ("plugin","claude-skills"):
+    for target in ("plugin","claude-skills","claude-plugin"):
         archive=root/"dist"/f"design-reviewer-{target}-{a.version}.zip"
         with zipfile.ZipFile(archive) as z:
             for skill in IDS:
@@ -34,7 +34,7 @@ def main():
                 if skill=="source-analysis":
                     assert any(x.endswith("/source-analysis/scripts/analyze_source_tree.py") for x in z.namelist())
                     assert any(x.endswith("/source-analysis/scripts/lib/source_inventory.py") for x in z.namelist())
-    print("PASS: concise modular skills and optional Python analysis tool without Engine ZIP")
+    print("PASS: concise modular skills and optional Python analysis tool with direct script resources")
 
 if __name__=="__main__":
     main()

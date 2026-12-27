@@ -22,7 +22,7 @@ Lösningsstrategin använder `RS-*` för åtgärdsteman, `VA-*` för validerings
 
 ## Canonical source och kontrakt
 
-Den canonical assistentinstruktionen finns i `assistant/instructions.md`. Plattformsneutrala kontrakt finns i `contracts/`, med schemas i `schemas/` och rapportmallar i `templates/`.
+Den modulära canonical kärnan finns i `assistant/core.md` och skillbeteenden i `assistant/skills/`; `assistant/instructions.md` behålls för äldre kontrakt. Plattformsneutrala kontrakt finns i `contracts/`, med schemas i `schemas/` och rapportmallar i `templates/`.
 
 Viktiga kontrakt omfattar:
 
@@ -45,14 +45,15 @@ Verktygsresultaten är endast evidens- och hotspot-signaler. De får aldrig ensa
 
 Projektverktygen i `scripts/` används för lint, hygiene, evals, runtime parity, build och distributionsvalidering.
 
-## Aktiva distributioner och GPT Byggaren 1.6.26
+## Aktiva distributioner och GPT Byggaren 1.7.1
 
-Det auktoritativa distributionsregistret `runtime-distribution-registry.yaml` anger byggmotor **1.6.26** och följande fem aktiva runtime-mål:
+Det auktoritativa distributionsregistret `runtime-distribution-registry.yaml` anger byggmotor **1.7.1** och följande sex aktiva runtime-mål:
 
 - ChatGPT Chat (`chat`)
 - OpenAI Plugin (`plugin`)
 - Claude Project (`claude_project`)
 - Claude Skills (`claude_skills`)
+- Claude Plugin (`claude_plugin`)
 - OpenCode (`opencode`)
 
 **Custom GPT är pensionerad** i det aktuella distributionsregistret. Projektets tidigare 1.5-dokumentation finns kvar som historik men beskriver inte det aktuella release-asset-setet. Canonical produktbeteende är gemensamt; faktiska runtimebegränsningar måste fortfarande verifieras.
@@ -70,4 +71,8 @@ Se `STATUS.md` och `project-status.yaml` för aktuell checkpoint. Hela utvecklin
 
 ## GitHub Actions
 
-Projektet innehåller CI och releaseautomation under `.github/workflows/`. CI bygger och validerar canonical project samt de fem runtime-målen i distributionsregistret. När en GitHub Release publiceras härleds versionsnumret från releasetaggen och samtliga ZIP-distributioner, checksummor och delivery manifest laddas upp till releasen. Se `docs/release-configuration.md`.
+Projektet innehåller CI och releaseautomation under `.github/workflows/`. CI bygger och validerar canonical project samt de sex runtime-målen i distributionsregistret. När en GitHub Release publiceras härleds versionsnumret från releasetaggen och samtliga ZIP-distributioner, checksummor och delivery manifest laddas upp till releasen. Se `docs/release-configuration.md`.
+
+## Migration 1.7.1
+
+Design Reviewer föreslås som version **1.5.0** (tidigare release 1.4.0). Byggmotorn är 1.7.1; releasetaggen styr artefaktversionen. Claude Plugin har `/design-reviewer:start`, fem oförändrade domänskills och separata resurser. Projektets Engine ZIP behålls för offline-fallback. Se `MIGRATION-1.7.1.md` för kontroller och kvarstående host-acceptans.

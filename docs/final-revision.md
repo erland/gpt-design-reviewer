@@ -1,5 +1,7 @@
 # Project hygiene och slutrevision
 
+> Historisk dokumentation. Se `MIGRATION-1.7.1.md` för aktuell bygg- och verifieringsstatus.
+
 Checkpoint: steg 18.
 
 ## Genomförd granskning

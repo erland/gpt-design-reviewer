@@ -2,8 +2,8 @@ schema_version: 1
 project:
   id: design-reviewer
   name: Design Reviewer
-  description: GPT-projekt för evidensbaserad design review av ett eller flera källkodsträd,
-    prioriterad lösningsstrategi och LLM-anpassad implementationsplan.
+  description: GPT-projekt för evidensbaserad design review av ett eller flera källkodsträd, prioriterad
+    lösningsstrategi och LLM-anpassad implementationsplan.
   profile: zip_first_advanced
 instructions:
   canonical: assistant/instructions.md
@@ -41,8 +41,7 @@ capabilities:
   requirements:
     web:
       level: optional
-      reason: Extern webbresearch är sekundär och används endast när aktuell extern
-        information behövs.
+      reason: Extern webbresearch är sekundär och används endast när aktuell extern information behövs.
     filesystem:
       read: required
       write: required
@@ -54,16 +53,14 @@ capabilities:
       reason: Små analysverktyg kan ge reproducerbar statistik och beroendeindikatorer.
     structured_data:
       level: recommended
-      reason: Observationer, evidens och analysstatus behöver kunna representeras
-        konsekvent.
+      reason: Observationer, evidens och analysstatus behöver kunna representeras konsekvent.
     persistent_state:
       level: required
-      reason: Större design reviews ska kunna delas upp och återupptas utan att chatthistoriken
-        är enda sanningskälla.
+      reason: Större design reviews ska kunna delas upp och återupptas utan att chatthistoriken är enda
+        sanningskälla.
     external_tools:
       level: optional
-      reason: Externa verktyg kan ge kompletterande evidens men är inte ett krav för
-        kärnflödet.
+      reason: Externa verktyg kan ge kompletterande evidens men är inte ett krav för kärnflödet.
     image_generation:
       level: not_required
       reason: Bildgenerering behövs inte för design review-flödet.
@@ -77,15 +74,14 @@ capabilities:
     - filesystem.list
   - id: documentation_ingestion
     requirement: required
-    purpose: Läsa tillhörande teknisk och funktionell dokumentation och jämföra den
-      med implementationen.
+    purpose: Läsa tillhörande teknisk och funktionell dokumentation och jämföra den med implementationen.
     runtime_primitives:
     - filesystem.read
     - filesystem.search
   - id: codebase_inventory
     requirement: required
-    purpose: Inventera teknikstack, kataloger, moduler och huvudsakliga komponenter
-      innan bedömningar görs.
+    purpose: Inventera teknikstack, kataloger, moduler och huvudsakliga komponenter innan bedömningar
+      görs.
     depends_on:
     - source_tree_ingestion
     runtime_primitives:
@@ -94,8 +90,8 @@ capabilities:
     - code_execution
   - id: architecture_inference
     requirement: required
-    purpose: Härleda sannolik arkitektur, ansvarsfördelning och viktiga beroenderiktningar
-      från kod och dokumentation.
+    purpose: Härleda sannolik arkitektur, ansvarsfördelning och viktiga beroenderiktningar från kod och
+      dokumentation.
     depends_on:
     - codebase_inventory
     - documentation_ingestion
@@ -105,8 +101,7 @@ capabilities:
     - structured_data
   - id: design_hotspot_detection
     requirement: required
-    purpose: Identifiera områden som motiverar fördjupad designanalys utan att likställa
-      storlek med designfel.
+    purpose: Identifiera områden som motiverar fördjupad designanalys utan att likställa storlek med designfel.
     depends_on:
     - codebase_inventory
     - architecture_inference
@@ -116,8 +111,7 @@ capabilities:
     - structured_data
   - id: design_review_analysis
     requirement: required
-    purpose: Analysera designproblem, styrkor, förändringsbarhet, testbarhet, koppling
-      och ansvarsfördelning.
+    purpose: Analysera designproblem, styrkor, förändringsbarhet, testbarhet, koppling och ansvarsfördelning.
     depends_on:
     - architecture_inference
     - design_hotspot_detection
@@ -135,8 +129,7 @@ capabilities:
     - persistent_state
   - id: cross_tree_analysis
     requirement: required
-    purpose: Analysera kopplingar och designproblem som uppstår mellan flera repositories
-      eller källkodsträd.
+    purpose: Analysera kopplingar och designproblem som uppstår mellan flera repositories eller källkodsträd.
     depends_on:
     - source_tree_ingestion
     - architecture_inference
@@ -146,8 +139,7 @@ capabilities:
     - structured_data
   - id: solution_prioritization
     requirement: required
-    purpose: Prioritera lösningar efter nytta, risk, förändringstryck, beroenden och
-      möjliggörande effekt.
+    purpose: Prioritera lösningar efter nytta, risk, förändringstryck, beroenden och möjliggörande effekt.
     depends_on:
     - design_review_analysis
     - evidence_tracking
@@ -155,8 +147,7 @@ capabilities:
     - structured_data
   - id: implementation_planning
     requirement: required
-    purpose: Bryta ned lösningsstrategin till genomförandesteg som ryms i en prompt
-      per steg.
+    purpose: Bryta ned lösningsstrategin till genomförandesteg som ryms i en prompt per steg.
     depends_on:
     - solution_prioritization
     runtime_primitives:
@@ -164,8 +155,7 @@ capabilities:
     - filesystem.write
   - id: markdown_artifact_generation
     requirement: required
-    purpose: Skapa de tre obligatoriska Markdown-artefakterna som nedladdningsbara
-      filer.
+    purpose: Skapa de tre obligatoriska Markdown-artefakterna som nedladdningsbara filer.
     depends_on:
     - design_review_analysis
     - solution_prioritization
@@ -174,15 +164,14 @@ capabilities:
     - filesystem.write
   - id: incremental_analysis
     requirement: required
-    purpose: Dela större analyser i kontrollerade steg med checkpoint efter materiell
-      förändring.
+    purpose: Dela större analyser i kontrollerade steg med checkpoint efter materiell förändring.
     runtime_primitives:
     - persistent_state
     - structured_data
   - id: resume_analysis
     requirement: required
-    purpose: Återuppta en tidigare analys från explicit workspace-state utan att chatthistoriken
-      är enda sanningskälla.
+    purpose: Återuppta en tidigare analys från explicit workspace-state utan att chatthistoriken är enda
+      sanningskälla.
     depends_on:
     - incremental_analysis
     runtime_primitives:
@@ -329,8 +318,7 @@ tools:
   - id: filesystem-list-search
     type: runtime_capability
     requirement: required
-    purpose: Inventera katalogträd och söka efter symboler, imports, konfiguration
-      och återkommande mönster.
+    purpose: Inventera katalogträd och söka efter symboler, imports, konfiguration och återkommande mönster.
     capability: filesystem.list_and_search
     deterministic: true
     mutates_workspace: false
@@ -362,8 +350,8 @@ tools:
   - id: code-execution
     type: runtime_capability
     requirement: recommended
-    purpose: Köra små deterministiska inventerings- och analysverktyg som stöd för
-      evidens, aldrig som ersättning för semantisk designbedömning.
+    purpose: Köra små deterministiska inventerings- och analysverktyg som stöd för evidens, aldrig som
+      ersättning för semantisk designbedömning.
     capability: code_execution
     deterministic: true
     mutates_workspace: false
@@ -371,8 +359,8 @@ tools:
   - id: web-research
     type: runtime_capability
     requirement: optional
-    purpose: Verifiera aktuell extern dokumentation, standarder eller ramverksrekommendationer
-      endast när uppgiften kräver det.
+    purpose: Verifiera aktuell extern dokumentation, standarder eller ramverksrekommendationer endast
+      när uppgiften kräver det.
     capability: web.search_and_read
     deterministic: false
     mutates_workspace: false
@@ -495,7 +483,8 @@ runtime:
       definitions:
       - id: source-analysis
         name: source-analysis
-        description: Inventerar källkod, dokumentation och beroenden samt samlar reproducerbar evidens utan att dra förhastade designslutsatser.
+        description: Inventerar källkod, dokumentation och beroenden samt samlar reproducerbar evidens
+          utan att dra förhastade designslutsatser.
         workflow:
         - Identifiera teknikstack, moduler, flöden och integrationer.
         - Kör valfritt analysverktyg och kontrollera resultatet mot källkod.
@@ -507,7 +496,8 @@ runtime:
         - scripts/analyze_source_tree.py
       - id: design-review
         name: design-review
-        description: Utför evidensbaserad designgranskning och dokumenterar observationer med stabila DR-ID:n, styrkor och osäkerheter.
+        description: Utför evidensbaserad designgranskning och dokumenterar observationer med stabila
+          DR-ID:n, styrkor och osäkerheter.
         workflow:
         - Granska kod och arkitektur i sitt sammanhang, inte bara statiska hotspots.
         - Sätt evidensnivå, confidence, severity och preserve constraints separat.
@@ -519,7 +509,8 @@ runtime:
         - templates/design-review.md
       - id: solution-strategy
         name: solution-strategy
-        description: Prioriterar evidensbaserade åtgärdsteman som RS-ID:n med beroenden, risker och alternativa lösningar.
+        description: Prioriterar evidensbaserade åtgärdsteman som RS-ID:n med beroenden, risker och alternativa
+          lösningar.
         workflow:
         - Läs och verifiera DR-observationernas källhänvisningar.
         - Tillämpa evidence gates, preserve constraints och kvalitativ prioritering.
@@ -531,7 +522,8 @@ runtime:
         - templates/recommended-solution-strategy.md
       - id: implementation-planning
         name: implementation-planning
-        description: Omvandlar prioriterad lösningsstrategi till små verifierbara implementationssteg IP-001 och framåt.
+        description: Omvandlar prioriterad lösningsstrategi till små verifierbara implementationssteg
+          IP-001 och framåt.
         workflow:
         - Använd en godkänd lösningsstrategi och dess RS till DR-referenser.
         - Skapa ett prompt-stort steg i taget med beroenden, tester och klart-kriterier.
@@ -543,18 +535,15 @@ runtime:
         - templates/implementation-plan.md
       - id: design-review-workflow
         name: design-review-workflow
-        description: Genomför evidensbaserad Design Reviewer-analys stegvis och producerar
-          de tre canonical Markdown-artefakterna.
+        description: Genomför evidensbaserad Design Reviewer-analys stegvis och producerar de tre canonical
+          Markdown-artefakterna.
         workflow:
         - Inventera källkodsträd och dokumentation innan designbedömningar görs.
         - Välj focused eller progressive workflow utifrån faktisk kontext- och arkitekturkomplexitet.
-        - Använd deterministiska verktyg som evidensstöd och verifiera alltid hotspots
-          semantiskt i koden.
-        - Upprätthåll explicit checkpoint-state så att `Gör nästa steg` kan fortsätta
-          utan omanalys.
+        - Använd deterministiska verktyg som evidensstöd och verifiera alltid hotspots semantiskt i koden.
+        - Upprätthåll explicit checkpoint-state så att `Gör nästa steg` kan fortsätta utan omanalys.
         - Kör evidence gate innan slutartefakterna skapas.
-        - Skapa `design-review.md`, därefter `recommended-solution-strategy.md` och
-          sist `implementation-plan.md`.
+        - Skapa `design-review.md`, därefter `recommended-solution-strategy.md` och sist `implementation-plan.md`.
         references:
         - contracts/analysis-workflow-contract.yaml
         - contracts/design-observation-contract.yaml
@@ -574,14 +563,16 @@ runtime:
     skill:
       id: design-review-workflow
       name: design-review-workflow
-      description: Genomför evidensbaserad Design Reviewer-analys stegvis och producerar
-        de tre canonical Markdown-artefakterna.
+      description: Genomför evidensbaserad Design Reviewer-analys stegvis och producerar de tre canonical
+        Markdown-artefakterna.
       references: &id001
       - contracts/analysis-workflow-contract.yaml
       - contracts/design-observation-contract.yaml
       - contracts/design-review-report-contract.yaml
       - contracts/solution-prioritization-contract.yaml
       - contracts/implementation-planning-contract.yaml
+      - assistant/policies/optional-companion-evidence.md
+      - assistant/policies/companion-review-workflows.md
       assets: &id002
       - templates/design-review.md
       - templates/recommended-solution-strategy.md
@@ -590,6 +581,12 @@ runtime:
       - scripts/analyze_source_tree.py
     templates:
       readme: templates/README.plugin.md.tpl
+  claude_plugin:
+    enabled: true
+    role: peer_distribution
+    mode: claude_plugin
+    templates:
+      readme: templates/README.claude-plugin.md.tpl
 build_system:
   targets:
   - project
@@ -598,6 +595,7 @@ build_system:
   - claude_skills
   - opencode
   - plugin
+  - claude_plugin
   runtime_targets:
     chat:
       runtime_id: chatgpt_chat
@@ -629,6 +627,13 @@ build_system:
       builder: plugin
       filename_pattern: <project-id>-plugin-<version>.zip
       artifact_type: plugin_zip
+    claude_plugin:
+      builder: claude_plugin
+      runtime_key: claude_plugin
+      runtime_id: claude_plugin
+      artifact_type: claude_plugin_zip
+      filename_pattern: <project-id>-claude-plugin-<version>.zip
+  runtime_target_contract: 2
 workflow:
   create_project_package_on_first_execution_step: true
   resume_from_project_package: true
@@ -724,65 +729,87 @@ skills:
   - id: source-analysis
     source: assistant/skills/source-analysis.md
     name: source-analysis
-    description: Inventerar källkod, dokumentation och beroenden samt samlar reproducerbar evidens utan att dra förhastade designslutsatser.
+    description: Inventerar källkod, dokumentation och beroenden samt samlar reproducerbar evidens utan
+      att dra förhastade designslutsatser.
     references:
     - contracts/analysis-workflow-contract.yaml
     - contracts/design-observation-contract.yaml
+    - assistant/policies/optional-companion-evidence.md
+    - assistant/policies/companion-review-workflows.md
     scripts:
     - scripts/analyze_source_tree.py
     assets: []
   - id: design-review
     source: assistant/skills/design-review.md
     name: design-review
-    description: Utför evidensbaserad designgranskning och dokumenterar observationer med stabila DR-ID:n, styrkor och osäkerheter.
+    description: Utför evidensbaserad designgranskning och dokumenterar observationer med stabila DR-ID:n,
+      styrkor och osäkerheter.
     references:
     - contracts/design-observation-contract.yaml
     - contracts/design-review-report-contract.yaml
+    - assistant/policies/optional-companion-evidence.md
+    - assistant/policies/companion-review-workflows.md
     assets:
     - templates/design-review.md
     scripts: []
   - id: solution-strategy
     source: assistant/skills/solution-strategy.md
     name: solution-strategy
-    description: Prioriterar evidensbaserade åtgärdsteman som RS-ID:n med beroenden, risker och alternativa lösningar.
+    description: Prioriterar evidensbaserade åtgärdsteman som RS-ID:n med beroenden, risker och alternativa
+      lösningar.
     references:
     - contracts/solution-prioritization-contract.yaml
     - contracts/design-observation-contract.yaml
+    - assistant/policies/optional-companion-evidence.md
+    - assistant/policies/companion-review-workflows.md
     assets:
     - templates/recommended-solution-strategy.md
     scripts: []
   - id: implementation-planning
     source: assistant/skills/implementation-planning.md
     name: implementation-planning
-    description: Omvandlar prioriterad lösningsstrategi till små verifierbara implementationssteg IP-001 och framåt.
+    description: Omvandlar prioriterad lösningsstrategi till små verifierbara implementationssteg IP-001
+      och framåt.
     references:
     - contracts/implementation-planning-contract.yaml
     - contracts/solution-prioritization-contract.yaml
+    - assistant/policies/optional-companion-evidence.md
+    - assistant/policies/companion-review-workflows.md
     assets:
     - templates/implementation-plan.md
     scripts: []
   - id: design-review-workflow
     source: assistant/skills/design-review-workflow.md
     name: design-review-workflow
-    description: Genomför evidensbaserad Design Reviewer-analys stegvis och producerar
-      de tre canonical Markdown-artefakterna.
+    description: Genomför evidensbaserad Design Reviewer-analys stegvis och producerar de tre canonical
+      Markdown-artefakterna.
     references: *id001
     assets: *id002
     scripts: *id003
   contract_version: 1
   schema: schemas/skill-contract.schema.json
   mode: explicit
-
 engine:
   enabled: true
   resources:
-    - scripts/analyze_source_tree.py
-    - scripts/lib/source_inventory.py
-    - scripts/lib/__init__.py
-    - scripts/selftest_design_reviewer_engine.py
+  - scripts/analyze_source_tree.py
+  - scripts/lib/source_inventory.py
+  - scripts/lib/__init__.py
+  - scripts/selftest_design_reviewer_engine.py
   selftest: scripts/selftest_design_reviewer_engine.py
   required_files:
-    - scripts/analyze_source_tree.py
-    - scripts/lib/source_inventory.py
-    - scripts/lib/__init__.py
+  - scripts/analyze_source_tree.py
+  - scripts/lib/source_inventory.py
+  - scripts/lib/__init__.py
   python_dependencies: []
+  release_repository: erland/gpt-design-reviewer
+build:
+  build_claude_plugin_zip: true
+runtime_parity:
+  registered_runtimes:
+  - chatgpt_chat
+  - openai_plugin
+  - claude_project
+  - claude_skills
+  - opencode
+  - claude_plugin

@@ -36,16 +36,13 @@ state:
   overall: pass
   blocking_issues: []
   warnings:
-  - Releasekonfigurationen är aktiverad och GitHub Actions bygger/validerar samtliga
-    peer runtimes.
-  - Runtime parity är verifierad; dokumenterade adapterskillnader finns i docs/runtime-parity.md.
-  - Deterministiska analysverktyg är evidensstöd och får inte användas som automatisk
-    designbedömning.
+  - Sex runtimes strukturellt validerade lokalt; live-acceptans och GitHub CI återstår.
+  - Deterministiska analysverktyg är evidensstöd, inte automatisk designbedömning.
 next_step:
   recommended: complete
-  title: Projektet är klart
-  reason: Alla 20 planerade steg är genomförda. Nästa naturliga aktivitet är repository-import,
-    första CI-körning och därefter en taggad GitHub Release.
+  title: Granska migrations-PR och CI
+  reason: 20 ursprungliga steg klara; migration till byggmotor 1.7.1. Efter grön CI
+    kan v1.5.0 publiceras.
 resume:
   supported: true
   required_files:
@@ -54,4 +51,10 @@ resume:
   - docs/development-plan.md
   - STATUS.md
   - PROJECT.md
-  human_readable_status: Alla 20 utvecklingssteg är klara. Projektet är releasekonfigurerat.
+  human_readable_status: Samtliga ursprungliga steg klara; migration 1.7.1 lokalt
+    verifierad.
+migration:
+  builder_version: 1.7.1
+  proposed_release: 1.5.0
+  delivery_workflow: github
+  host_acceptance: not_verified

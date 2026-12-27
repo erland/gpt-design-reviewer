@@ -1,5 +1,7 @@
 # Release readiness – Design Reviewer
 
+> Historisk dokumentation. Se `MIGRATION-1.7.1.md` för aktuell bygg- och verifieringsstatus.
+
 Datum: 2026-09-20  
 Checkpoint: Steg 19 av 20
 

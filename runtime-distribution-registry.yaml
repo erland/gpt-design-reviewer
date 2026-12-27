@@ -1,16 +1,19 @@
 schema_version: 2
-builder_version: 1.6.26
+builder_version: 1.7.1
 active_targets:
 - chat
-- plugin
 - claude_project
 - claude_skills
 - opencode
-project_artifact: design-reviewer-project.zip
+- plugin
+- claude_plugin
+project_artifact: design-reviewer-project-<version>.zip
 target_artifacts:
   chat: design-reviewer-chat-<version>.zip
   claude_project: design-reviewer-claude-project-<version>.zip
   claude_skills: design-reviewer-claude-skills-<version>.zip
   opencode: design-reviewer-opencode-<version>.zip
   plugin: design-reviewer-plugin-<version>.zip
+  claude_plugin: design-reviewer-claude-plugin-<version>.zip
 custom_gpt: retired
+engine_artifact: design-reviewer-engine-<version>.zip
