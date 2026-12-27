@@ -24,7 +24,7 @@ def main():
             assert isinstance(skill.get(key), list), (skill["id"], key)
         assert (TOOL in " ".join(skill["scripts"])) == (skill["id"] in OWNERS)
 
-    for runtime in ("chat", "opencode", "plugin", "claude-skills"):
+    for runtime in ("chat", "opencode", "plugin", "claude-skills", "claude-plugin"):
         archive = root / "dist" / f"design-reviewer-{runtime}-{a.version}.zip"
         with zipfile.ZipFile(archive) as z:
             names = z.namelist()
@@ -35,7 +35,11 @@ def main():
                 tools = [n for n in names if n.startswith(prefix) and n.endswith("/" + TOOL)]
                 if skill in OWNERS:
                     assert len(tools) == 1, (runtime, skill, tools)
-                    assert any(n.startswith(prefix) and n.endswith("/lib/source_inventory.py") for n in names)
+                    if runtime == "chat":
+                        assert "scripts/lib/source_inventory.py" in names
+                        assert "scripts/analyze_source_tree.py" in names
+                    else:
+                        assert any(n.startswith(prefix) and n.endswith("/lib/source_inventory.py") for n in names)
                 else:
                     assert not tools, (runtime, skill, tools)
                     text = z.read(prefix + "SKILL.md").decode("utf-8")

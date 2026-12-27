@@ -31,8 +31,12 @@ jobs:
         run: python scripts/run_evals.py --project-root .
       - name: Source hygiene
         run: python scripts/project_hygiene.py --project-root . --mode final
-      - name: Build five distributions
+      - name: Validate current delivery source
+        run: python scripts/validate_generated_delivery.py --project-root . --require-current-targets
+      - name: Build six distributions
         run: python scripts/build_distributions.py --project-root . --version 0.0.0-ci
+      - name: Validate generated delivery
+        run: python scripts/validate_generated_delivery.py --project-root . --dist-dir dist --require-current-targets
       - name: Smoke-test packaged skill scripts
         run: python scripts/test_packaged_skill_scripts.py --project-root .
       - name: Verify modular skills in built distributions
@@ -43,11 +47,13 @@ jobs:
         run: python scripts/test_skill_resource_ownership.py --project-root . --version 0.0.0-ci
       - name: Execute packaged Plugin analyzer and verify Skill versions
         run: python scripts/test_plugin_zip_execution.py --project-root . --version 0.0.0-ci
+      - name: Verify Claude Plugin routing
+        run: python scripts/test_claude_plugin.py --project-root . --version 0.0.0-ci
       - name: Verify Engine ZIP and run its original selftest
         run: python scripts/test_engine_distribution.py --project-root . --version 0.0.0-ci
       - name: Validate distribution packages
         run: python scripts/validate_distributions.py --project-root .
-      - name: Verify exact five assets and checksums
+      - name: Verify exact project, six runtime and Engine assets and checksums
         run: python scripts/verify_modern_release.py --version 0.0.0-ci
       - uses: actions/upload-artifact@v4
         with:

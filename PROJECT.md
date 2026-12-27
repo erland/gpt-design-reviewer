@@ -54,9 +54,9 @@ Prioritering bygger inte på severity ensam. Hårda beroenden, evidensgrindar oc
 
 `scripts/analyze_source_tree.py` ger reproducerbar evidensinsamling. Verktygen gör inga designbedömningar och kärnreviewn ska kunna degradera till vanlig filläsning/sökning om kodexekvering saknas.
 
-## Peer runtimes och 1.6.26
+## Peer runtimes och 1.7.1
 
-Det aktuella `runtime-distribution-registry.yaml` är källa för distributionsmålen: `chat`, `plugin`, `claude_project`, `claude_skills` och `opencode`. Projektet använder GPT Byggaren 1.6.26 och Custom GPT är pensionerad. Äldre migrationsdokument för 1.5.0 är historiska, inte gällande releasekonfiguration.
+Det aktuella `runtime-distribution-registry.yaml` är källa för distributionsmålen: `chat`, `plugin`, `claude_project`, `claude_skills`, `claude_plugin` och `opencode`. Projektet använder GPT Byggaren 1.7.1 och Custom GPT är pensionerad. Äldre migrationsdokument för 1.5.0 är historiska, inte gällande releasekonfiguration.
 
 ## Valfria evidensintegrationer
 
@@ -71,4 +71,8 @@ Projektet har schemas, deterministiska evals, lint, hygiene, distributionsvalide
 
 ## GitHub Actions
 
-Projektet innehåller CI och releaseautomation under `.github/workflows/`. CI bygger och validerar canonical project och registret för fem aktiva runtime-mål. När en GitHub Release publiceras härleds versionsnumret från releasetaggen och samtliga ZIP-distributioner, checksummor och delivery manifest laddas upp till releasen. Se `docs/release-configuration.md`.
+Projektet innehåller CI och releaseautomation under `.github/workflows/`. CI bygger och validerar canonical project och registret för sex aktiva runtime-mål. När en GitHub Release publiceras härleds versionsnumret från releasetaggen och samtliga ZIP-distributioner, checksummor och delivery manifest laddas upp till releasen. Se `docs/release-configuration.md`.
+
+## Migration 1.7.1
+
+Design Reviewer föreslås som version **1.5.0** (tidigare release 1.4.0). Byggmotorn är 1.7.1; releasetaggen styr artefaktversionen. Claude Plugin har `/design-reviewer:start`, fem oförändrade domänskills och separata resurser. Projektets Engine ZIP behålls för offline-fallback. Se `MIGRATION-1.7.1.md` för kontroller och kvarstående host-acceptans.

@@ -10,4 +10,6 @@ Inventera källträd, dokumentation, teknikstack, modulgränser, dataflöden, in
 Lämna inventering med exakta källreferenser, arkitekturöversikt, styrkor, hotspots och evidensluckor. Uppdatera `project-status.yaml`; nästa Skill är `design-review`. Ändra inte källkoden.
 
 ## Valfri praktisk verifiering
-När faktisk exekvering eller UI-observation behövs för en specifik designhypotes, följ `assistant/policies/companion-review-workflows.md` och evidensreglerna i gemensam kärna. Plugins är valfria; rapportera ej utförda kontroller som NOT VERIFIED och använd VA-åtgärd när evidensen inte räcker.
+När faktisk exekvering eller UI-observation behövs för en specifik designhypotes, följ `assistant/policies/companion-review-workflows.md` (i Skill-paket: `references/companion-review-workflows.md`) och evidensreglerna i gemensam kärna. Plugins är valfria; rapportera ej utförda kontroller som NOT VERIFIED och använd VA-åtgärd när evidensen inte räcker.
+
+I Chat ZIP används `scripts/analyze_source_tree.py` från ZIP-roten tillsammans med `scripts/lib/`; i installerade Skills används det lokala skriptet med sitt bibliotek.

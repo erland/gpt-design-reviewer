@@ -12,10 +12,11 @@ def main() -> int:
     args = parser.parse_args()
     root = Path(args.project_root).resolve()
     copies = {
-        "chat": "build/chat/assistant/skills/design-review-workflow/scripts/analyze_source_tree.py",
+        "chat": "build/chat/scripts/analyze_source_tree.py",
         "opencode": "build/opencode/.opencode/skills/design-review-workflow/scripts/analyze_source_tree.py",
         "plugin": "build/plugin/skills/design-review-workflow/scripts/analyze_source_tree.py",
         "claude-skills": "build/claude-skills/skills/design-review-workflow/scripts/analyze_source_tree.py",
+        "claude-plugin": "build/claude-plugin/skills/design-review-workflow/scripts/analyze_source_tree.py",
     }
     for runtime, relative in copies.items():
         script = root / relative

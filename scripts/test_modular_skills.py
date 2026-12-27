@@ -25,7 +25,7 @@ def main():
     text = (root / "assistant/instructions.md").read_text()
     for token in ("DR-*", "RS-*", "IP-*", "project-status.yaml"):
         assert token in text, f"Missing routing contract {token}"
-    for target in ("chat", "plugin", "claude-skills", "opencode"):
+    for target in ("chat", "plugin", "claude-skills", "claude-plugin", "opencode"):
         z = root / "dist" / f"design-reviewer-{target}-{a.version}.zip"
         assert z.is_file(), f"Distribution not built: {z}"
         with zipfile.ZipFile(z) as archive:
@@ -36,7 +36,7 @@ def main():
                 for name in matches:
                     doc = archive.read(name).decode("utf-8")
                     assert len(doc) > 100, f"Empty skill {name}"
-    print("PASS: five modular/orchestrator skills in source and four skill-supporting distributions")
+    print("PASS: five modular/orchestrator skills in source and five skill-supporting distributions")
 
 if __name__ == "__main__":
     main()

@@ -1,5 +1,7 @@
 # Design Reviewer – migrering till GPT Byggaren 1.6.26
 
+> Historisk dokumentation. Se `MIGRATION-1.7.1.md` för aktuell bygg- och verifieringsstatus.
+
 ## Aktuell status (2026-10-19)
 
 Projektets distributionsmodernisering har genomförts i PR #4. GitHub Actions CI har verifierat den uppdaterade källan, men release och funktionell acceptans i respektive värdmiljö återstår.

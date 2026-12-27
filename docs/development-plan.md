@@ -641,15 +641,8 @@ Omfattning:
 Klart när:
 - projektet kan skapa reproducerbara releaseartefakter.
 
-## 15. Rekommenderat nästa steg
+## Slutstatus och rekommenderat nästa steg
 
-Steg 1–19 är genomförda. Canonical produkt, samtliga fyra peer runtimes, evals, parity, hygiene och release-readiness är validerade utan blockerande fynd.
+Alla 20 ursprungliga utvecklingssteg är genomförda. Migrationen till GPT Byggaren 1.7.1 uppgraderar projektets buildkontrakt till sex aktiva mål, bevarar domänkontrakten och lägger till Claude Plugin med startskill. Custom GPT är historiskt.
 
-Nästa genomförandesteg är **Steg 20 – Release-konfiguration**. Där aktiveras GitHub Actions för CI och release-byggning, versionsstyrning från release-tag samt publicering av checksummor och distributionsartefakter.
-
-Efter steg 20 ska projektet kunna skapa reproducerbara releaseartefakter automatiskt på GitHub.
-
-
-## Slutstatus
-
-Alla 20 planerade steg är genomförda. Projektet har canonical produktmodell, fyra peer runtimes, evals, parity-kontroll, release-readiness och GitHub Actions för CI/release.
+Nästa steg: granska och merga migrations-PR efter grön GitHub CI, därefter publicera vid behov `v1.5.0`. Live-acceptans av installerade plugins är separat från byggtesterna. Se `MIGRATION-1.7.1.md`.

@@ -1,5 +1,7 @@
 # Design Reviewer – moderniserad distribution (GPT Byggaren 1.6.26)
 
+> Historisk dokumentation. Se `MIGRATION-1.7.1.md` för aktuell bygg- och verifieringsstatus.
+
 ## Genomfört
 - Den kanoniska distributionsbyggaren och dess nödvändiga hjälpbibliotek hämtades från bifogad GPT Byggaren Chat ZIP 1.6.26.
 - Runtime-målen är Chat ZIP, ChatGPT Plugin, Claude Project, Claude Skills och OpenCode. Custom GPT är inaktivt.

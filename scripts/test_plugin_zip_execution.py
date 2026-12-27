@@ -22,7 +22,7 @@ def main() -> int:
         assert z.testzip() is None
         for skill in ("source-analysis", "design-review", "solution-strategy", "implementation-planning", "design-review-workflow"):
             doc=z.read(f"skills/{skill}/SKILL.md").decode()
-            assert f"  version: {args.version}" in doc, f"Version missing in {skill}"
+            assert f"  plugin_version: {args.version}" in doc, f"Version missing in {skill}"
         with tempfile.TemporaryDirectory(prefix="design-reviewer-plugin-e2e-") as tmp:
             root=Path(tmp)
             fixtures=root/"sample-project"
